@@ -22,6 +22,7 @@
  * @copyright  Linnaeus University
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['add_all'] = 'Lägg till alla';
 $string['add_button'] = 'Lägg till';
 $string['all_sections'] = 'Alla sektioner';
