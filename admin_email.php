@@ -62,11 +62,10 @@ if (has_capability('block/quickmail:myaddinstance', $context) || is_siteadmin($U
 
     if ($type == 'log') {
         $logmessage = $DB->get_record('block_quickmail_' . $type, ['id' => $typeid]);
-        // Try to get the saved, serialized filters from mailto.
+        // Try to get the saved filters from mailto.
         if (isset($logmessage->mailto)) {
-            // Will give a Notice if content of mailto in not unserializable.
-            $filters = @unserialize($logmessage->mailto);
-            if ($filters !== false && is_array($filters) && ( empty($_POST['addfilter']) && empty($_POST['removeselected']) )) {
+            $filters = json_decode($logmessage->mailto, true);
+            if (is_array($filters) && (empty($_POST['addfilter']) && empty($_POST['removeselected']))) {
                 $SESSION->user_filtering = $filters;
             }
         }
@@ -170,7 +169,8 @@ if (has_capability('block/quickmail:myaddinstance', $context) || is_siteadmin($U
         // Todo: Refactor so that we're not building two similar structures, namely: $data and $message.
         $data->courseid   = SITEID;
         $data->userid     = $USER->id;
-        $data->mailto     = isset($SESSION->user_filtering) ? serialize($SESSION->user_filtering) : "unknown filter";
+        $data->mailto     = isset($SESSION->user_filtering) ?
+            json_encode($SESSION->user_filtering, JSON_THROW_ON_ERROR) : "unknown filter";
         $data->format     = $data->message_editor['format'];
         $data->message    = $data->message_editor['text'];
         $data->attachment = '';

@@ -22,6 +22,7 @@
  * @copyright  2008-2017 Adam Zapletal, Chad Mazilly, Philip Cali, Robert Russo
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['actions'] = 'Actions';
 $string['add_all'] = 'Add All';
 $string['add_button'] = 'Add';
